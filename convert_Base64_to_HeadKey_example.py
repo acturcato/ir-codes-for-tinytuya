@@ -1,6 +1,6 @@
 from tinytuya.Contrib import IRRemoteControlDevice
 
-# Tuya device parameters
+# IR-Blaster (Tuya device) parameters
 DEVICE_ID = '(edit here)'
 LOCAL_KEY = '(edit here)'
 IP_ADDRESS = '(edit here)'
