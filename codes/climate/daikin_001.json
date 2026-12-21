@@ -1,0 +1,35 @@
+{
+  "manufacturer":"Daikin",
+  "supportedModels":["xxx"],
+  "supportedController":"Tuya-IR-Blaster",
+  "commandsEncoding":"TinyTuya-HeadKey",
+  "minTemperature":21,
+  "maxTemperature":25,
+  "precision":1,
+  "operationModes":[
+    "cool"
+  ],
+  "fanModes":[
+    "low",
+    "auto"
+  ],
+  "commands":{
+    "off":["",""],
+    "cool":{
+      "low":{
+        "21":["",""],
+        "22":["",""],
+        "23":["",""],
+        "24":["",""],
+        "25":["",""]
+      },
+      "auto":{
+        "21":["",""],
+        "22":["",""],
+        "23":["",""],
+        "24":["",""],
+        "25":["",""]
+	    }
+    }
+  }
+}
