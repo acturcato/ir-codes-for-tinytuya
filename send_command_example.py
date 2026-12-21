@@ -1,6 +1,11 @@
 from tinytuya.Contrib import IRRemoteControlDevice
 import json
 
+# IR-Blaster (Tuya device) parameters
+DEVICE_ID = '(edit here)'
+LOCAL_KEY = '(edit here)'
+IP_ADDRESS = '(edit here)'
+
 try:
     with open('./codes/climate/admiral_001.json', 'r', encoding='utf-8') as file:
         data = json.load(file)
