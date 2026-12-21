@@ -1,5 +1,10 @@
 from tinytuya.Contrib import IRRemoteControlDevice
 
+# Tuya device parameters
+DEVICE_ID = '(edit here)'
+LOCAL_KEY = '(edit here)'
+IP_ADDRESS = '(edit here)'
+
 def convert_b64_to_head_key(b64):
     pulses = IRRemoteControlDevice.base64_to_pulses(b64)
     headkey = IRRemoteControlDevice.pulses_to_head_key(pulses)
