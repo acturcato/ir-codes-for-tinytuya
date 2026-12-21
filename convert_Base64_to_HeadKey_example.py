@@ -1,0 +1,22 @@
+from tinytuya.Contrib import IRRemoteControlDevice
+
+def convert_b64_to_head_key(b64):
+    pulses = IRRemoteControlDevice.base64_to_pulses(b64)
+    headkey = IRRemoteControlDevice.pulses_to_head_key(pulses)
+
+    if headkey:
+        head, key = headkey    
+    return head, key
+
+# Example
+b64 = "5BDkECACUgYgAiACIAJSBiACUgYgAiACIAIgAiACUgYgAiACIAIgAiACUgYgAiACIAIgAiACUgYgAlIGIAIgAiACUgYgAiACIAJSBiACUgYgAlIGIAJSBiACIAIgAlIGIAJSBiACUgYgAiACIAIgAiACIAIgAiACIAJSBiACIAIgAiACIAJSBiACUgYgAlIGIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAlIGIAJSBiACUgYgAlIGIAJSBiACBBTkEOQQIAJSBiACIAIgAlIGIAJSBiACIAIgAiACIAJSBiACIAIgAiACIAJSBiACIAIgAiACIAJSBiACUgYgAiACIAJSBiACIAIgAlIGIAJSBiACUgYgAlIGIAIgAiACUgYgAlIGIAJSBiACIAIgAiACIAIgAiACIAIgAlIGIAIgAiACIAIgAlIGIAJSBiACUgYgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACIAIgAiACUgYgAlIGIAJSBiACUgYgAlIGIALQ+w=="
+head, key = convert_b64_to_head_key(b64)
+
+# Print results (debug)
+print(b64)
+print(head)
+print(key)
+
+# Send command (optional)
+ir_device = IRRemoteControlDevice('...')
+ir_device.send_key(head, key)
