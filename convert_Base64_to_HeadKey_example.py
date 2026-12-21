@@ -19,4 +19,9 @@ print(key)
 
 # Send command (optional)
 ir_device = IRRemoteControlDevice(dev_id = DEVICE_ID, address = IP_ADDRESS, local_key = LOCAL_KEY, version = 3.5, control_type = 1, persist = False)
+
+# from Base64 code (direct)
+ir_device.send_button(b64)
+
+# or from head/key pair
 ir_device.send_key(head, key)
