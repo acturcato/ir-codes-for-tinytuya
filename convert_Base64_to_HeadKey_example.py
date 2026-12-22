@@ -1,10 +1,5 @@
 from tinytuya.Contrib import IRRemoteControlDevice
 
-# IR-Blaster (Tuya device) parameters
-DEVICE_ID = '(edit here)'
-LOCAL_KEY = '(edit here)'
-IP_ADDRESS = '(edit here)'
-
 def convert_b64_to_head_key(b64):
     pulses = IRRemoteControlDevice.base64_to_pulses(b64)
     headkey = IRRemoteControlDevice.pulses_to_head_key(pulses)
@@ -22,7 +17,13 @@ print(b64)
 print(head)
 print(key)
 
-# Send command (optional)
+
+# Send command (OPTIONAL)
+# IR-Blaster (Tuya device) parameters
+DEVICE_ID = 'DEVICE_ID_HERE'
+LOCAL_KEY = 'LOCAL_KEY_HERE'
+IP_ADDRESS = 'LOCAL_KEY_HERE'
+
 ir_device = IRRemoteControlDevice(dev_id = DEVICE_ID, address = IP_ADDRESS, local_key = LOCAL_KEY, version = 3.5, control_type = 1, persist = False)
 
 # from Base64 code (direct)
