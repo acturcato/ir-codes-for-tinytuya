@@ -2,9 +2,9 @@ from tinytuya.Contrib import IRRemoteControlDevice
 import json
 
 # IR-Blaster (Tuya device) parameters
-DEVICE_ID = '(edit here)'
-LOCAL_KEY = '(edit here)'
-IP_ADDRESS = '(edit here)'
+DEVICE_ID = 'DEVICE_ID_HERE'
+LOCAL_KEY = 'LOCAL_KEY_HERE'
+IP_ADDRESS = 'IP_ADDRESS_HERE'
 
 try:
     with open('./codes/climate/admiral_001.json', 'r', encoding='utf-8') as file:
@@ -12,11 +12,14 @@ try:
         
         #print('data: ' + str(data))
         
-        #OFF
-        head, key = data['commands']['off']
+        # HEAD
+        head = data['head']
         
-        #ON COOL AUTO 21ºC
-        #head, key = data['commands']['cool']['auto']['21']
+        # KEY - OFF
+        key = data['commands']['off']
+        
+        # KEY - ON COOL AUTO 21ºC
+        #key = data['commands']['cool']['auto']['21']
 
         print('head: ' + head)
         print('key: ' + key)
