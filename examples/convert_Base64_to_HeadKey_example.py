@@ -1,3 +1,5 @@
+# More Details: https://github.com/jasonacox/tinytuya/blob/master/examples/Contrib/IRRemoteControlDevice-ircode-converting-example.py
+
 from tinytuya.Contrib import IRRemoteControlDevice
 
 def convert_b64_to_head_key(b64):
