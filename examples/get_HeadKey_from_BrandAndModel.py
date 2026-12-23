@@ -12,12 +12,12 @@ from tinytuya.Contrib import IRRemoteControlDevice
 
 # List available Brands
 print(registry.brands())
-quit()
+#quit()
 
 # List available Models (by brand)
 print(registry.models("Midea"))
-print(registry.models("Daikin"))
-quit()
+#print(registry.models("Daikin"))
+#quit()
 
 # Set Device (brand, model)
 device = registry.get_device("Midea", "COOLIX protocol")         # Midea with Coolix protocol
@@ -55,7 +55,7 @@ command = device.encode(None, HvacState(True, "cool", 21.0, fan="auto"))        
 #packet_raw = to_raw(command.signal)  # send it with IR-Blaster
 #print(packet_raw)
 
-# Remove the last value from array
+# Remove the last value from array (the secret!)
 pulses = command.signal.pulses[:-1]
 #print(pulses)  #debug
 
