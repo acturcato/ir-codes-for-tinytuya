@@ -38,7 +38,6 @@ print(caps.temperature.max) # the setpoint range, °C
 # List supported Fan values
 print(caps.fan.values)
 print(caps.fan.labels)      # canonical values and their labels
-
 #List supported Vertical Swing
 print(caps.swing_v)
 #List supported horizontal Swing
@@ -67,7 +66,7 @@ b64 = IRRemoteControlDevice.pulses_to_base64(pulses)
 # Set the IR device
 ir_device = IRRemoteControlDevice('[EDIT HERE]')
 
-# Send command from 'Base64' format
+# Option 1: Send command from 'Base64' format
 ir_device.send_button(b64)
 
 # Get the head/key pair
@@ -76,5 +75,5 @@ headkey = IRRemoteControlDevice.pulses_to_head_key(pulses)
 if headkey:
     head, key = headkey
 
-# Send command from 'head/key' pair
+# Option 2: Send command from 'head/key' pair
 ir_device.send_key(head, key)
