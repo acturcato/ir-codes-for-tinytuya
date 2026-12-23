@@ -1,3 +1,5 @@
+# More Details: https://github.com/jasonacox/tinytuya/blob/master/examples/Contrib/IRRemoteControlDevice-basic-sending-example.py
+
 from tinytuya.Contrib import IRRemoteControlDevice
 import json
 
