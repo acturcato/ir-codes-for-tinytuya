@@ -10,7 +10,7 @@ Based on:
 
 Script to send `head/key` pair to IR-Blaster using 'tinytuya' library:
 ```python
-# Based on: examples/Contrib/IRRemoteControlDevice-basic-sending-example.py
+# Based on: 'tinytuya' examples/Contrib/IRRemoteControlDevice-basic-sending-example.py
 
 head = "020ed800000000000500150016003c00a700c0"
 key = "02%%0030B24D7B84E01F@^"
@@ -26,7 +26,7 @@ ir_device.send_key(head, key)
 ```
 <hr>
 
-There are basically **three ways** to obtain the `head/key` pairs:
+**There are many ways to obtain `head/key` pairs. Choose yours.**
 
 ### 1º - Get from Tuya Platform
 #### Level: EASY (but laborious)
@@ -94,7 +94,7 @@ More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir
 #### Level: MEDIUM (because you need the remote control unit)
 You can use the script below:
 ```python
-# Based on: examples/Contrib/IRRemoteControlDevice-basic-learning-example.py
+# Based on: 'tinytuya' examples/Contrib/IRRemoteControlDevice-basic-learning-example.py
 
 import sys
 import tinytuya
@@ -138,7 +138,7 @@ Using the '[pyhvac2tinytuya](https://github.com/acturcato/pyhvac2tinytuya)' libr
 
 You can use the script below:
 ```python
-# Based on: https://github.com/acturcato/pyhvac2tinytuya/blob/main/pyhvac2tinytuya/test_initial.py
+# Based on: 'pyhvac2tinytuya' /pyhvac2tinytuya/test_initial.py
 
 from pyhvac2tinytuya import convert2headkey
 
@@ -161,3 +161,70 @@ print(key)
 # 01000500@*%$0040885BE400A30000EB@^%$0040885BE4004200002A@^%$0098885BE400009C5400050000600600008301003D@&
 ```
 More details in: [acturcato/pyhvac2tinytuya](https://github.com/acturcato/pyhvac2tinytuya)
+
+<br>
+
+### 4º - Convert from Broadlink database of 'SmartIR' library
+#### Level: VERY EASY (and working for climate devices, media players, fans and lights 🤩)
+
+Using the combo libraries:
+- [SmartIR](https://github.com/smartHomeHub/SmartIR)
+- [pyhvac](https://github.com/frawau/pyhvac)
+- [tinytuya](https://github.com/jasonacox/tinytuya)
+
+You can use the script below:
+```python
+# Based on: 'ir-codes-for-tinytuya' examples/convert_Base64_to_HeadKey.py
+
+import base64
+from pyhvac.ir import formats
+from tinytuya.Contrib import IRRemoteControlDevice
+
+### BROADLINK packet from 'SmartIR' library (climate/1388.json)
+### Model: Midea 42MAQA09S5
+
+# Example 1 - Command OFF
+broadlink = 'JgDKAI2REjQSEhE1EjUSERIREjUREhIREjUREhIREjUQNhATETYPFBI1EDYQNxE1EhEQNxI0EjUSERATERMREhA2EhIQExE1EjUSNRATEBMQExMQEhIQExESERIRNhI1ETUSNRE1EqqRjxI1EhEQNxE1EhEQFBI0EhIPFA83ExEQExA2EjUTEBA3EBMQNhM0EDYSNRIREjURNRI1ERIQExATERMQNhMQERMQNhI1EjQREw8UEBMQExETERIQExATETYQNhI1EDYTNBIADQU='
+
+broadlink_bytes = broadlink.encode()
+broadlink_ok = base64.b64decode(broadlink_bytes)
+#print(broadlink_ok) #debug
+
+pulses = formats.from_broadlink(broadlink_ok)
+#print(pulses) #debug
+
+# convert 'Pulses' into 'head/key' format
+headkey = IRRemoteControlDevice.pulses_to_head_key( pulses, freq=38 )
+if headkey:
+    head, key = headkey
+
+print(head)
+# Output:
+# 010ED80000000000070014003E00A50012001700C50F11
+print(key)
+# Output:
+# 01$$000DB248%#%^@#%^@#%#%#@#@@%#@#@#@@%^@^@@%#@@%^@#@#@#%^%^%^^%@@%^00073E@&$$@#@@%#@#@@%^@#@@%^%#^@%^%#@#^%%#%^%#^#%#0006B8%^%^@^%#^%@^%#@#@#@^%^%^%^@^@@%^%^@#%#@#%#^#@*
+
+
+# Example 2 - Command ON COOL 21ºC FAN AUTO
+broadlink = 'JgDKAI6QETURExA2ETYSERESEzQREhESETYTEBESETYRNhATEzMRNhESETYQNhI1ETURNhE1ERMSNBESERMPFBESERMQExESETYQNhMQExEQExMQERISNRMQERMQNhE2EDYRNhI0E6qOkhI0ERMSNBE2EhETEBE2EBMTEBM0EhEREhM0EzMRExA2EzQSERE2EDYTNBI0EzQSNBETEDYTEBETEhEQExESExESERA3EDYQExMREBMQExMQETYTEBMQETYQNhM0EzQQNhMADQU='
+
+broadlink_bytes = broadlink.encode()
+broadlink_ok = base64.b64decode(broadlink_bytes)
+#print(broadlink_ok) #debug
+
+pulses = formats.from_broadlink(broadlink_ok)
+#print(pulses) #debug
+
+# convert 'Pulses' into 'head/key' format
+headkey = IRRemoteControlDevice.pulses_to_head_key( pulses, freq=38 )
+if headkey:
+    head, key = headkey
+
+print(head)
+# Output:
+# 020ED800000000000600120016003D00A700C50F11
+print(key)
+# Output:
+# 01%%0004B0#@@##$@#@#@$#@000460#$0004B0#$0004E0#$00090180#@#@@##@@##$#@000578#$#^%%#$@##$@$#@#@@$@##@#$#@@##$#$@#@$#$#@@$@$#$#$#$#$@#@$#@@##@@#@##@#@@$@$@##@@#@##@@$#@#@@$@$#$#$@$#&
+```
