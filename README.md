@@ -26,7 +26,7 @@ ir_device.send_key(head, key)
 
 There are basically **three ways** to obtain the `head/key` pairs:
 
-### 1 - Get from Iot Tuya Platform
+### 1 - Get from Tuya Platform
 
 #### Level: EASY (but laborious)
 You can extract `head/key` pair using this procedure:
