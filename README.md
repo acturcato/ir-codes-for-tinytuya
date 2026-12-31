@@ -131,7 +131,7 @@ More details in: https://github.com/jasonacox/tinytuya/blob/master/examples/Cont
 
 <br>
 
-### 3 - Convert from library 'pyhvac'
+### 3 - Convert from database of 'pyhvac' library
 #### Level: VERY EASY (but working only AC units)
 You can use the script below:
 ```python
