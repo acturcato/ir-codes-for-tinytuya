@@ -53,7 +53,8 @@ You can extract `head/key` pair using this procedure:
 ```python
 key1 = "002%%0030B24D7B84E01F@^"
 key = key1[1:]
-key = "02%%0030B24D7B84E01F@^"
+# Output
+# key: "02%%0030B24D7B84E01F@^"
 ```
 9 - At finish, you got the `head/key` pair:
 ```python
