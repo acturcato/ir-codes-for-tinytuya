@@ -29,7 +29,6 @@ ir_device.send_key(head, key)
 There are basically **three ways** to obtain the `head/key` pairs:
 
 ### 1 - Get from Tuya Platform
-
 #### Level: EASY (but laborious)
 You can extract `head/key` pair using this procedure:
 
@@ -91,7 +90,6 @@ More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir
 <br>
 
 ### 2 - Capture and learning the IR signal directly from remote control unit
-
 #### Level: MEDIUM (because you need the remote control unit)
 You can use the script below:
 ```python
@@ -134,3 +132,7 @@ More details in: https://github.com/jasonacox/tinytuya/blob/master/examples/Cont
 <br>
 
 ### 3 - Convert from library 'pyhvac'
+#### Level: VERY EASY (but working only AC units)
+You can use the script below:
+```python
+```
