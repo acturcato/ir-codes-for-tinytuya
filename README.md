@@ -28,7 +28,7 @@ ir_device.send_key(head, key)
 
 There are basically **three ways** to obtain the `head/key` pairs:
 
-### 1 - Get from Tuya Platform
+### 1º - Get from Tuya Platform
 #### Level: EASY (but laborious)
 You can extract `head/key` pair using this procedure:
 
@@ -89,7 +89,7 @@ More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir
 
 <br>
 
-### 2 - Capture and learning the IR signal directly from remote control unit
+### 2º - Capture and learning the IR signal directly from remote control unit
 #### Level: MEDIUM (because you need the remote control unit)
 You can use the script below:
 ```python
@@ -131,8 +131,32 @@ More details in: https://github.com/jasonacox/tinytuya/blob/master/examples/Cont
 
 <br>
 
-### 3 - Convert from database of 'pyhvac' library
+### 3º - Convert from database of 'pyhvac' library
 #### Level: VERY EASY (but working only AC units)
+Using the '[pyhvac2tinytuya](https://github.com/acturcato/pyhvac2tinytuya)' library.
+
 You can use the script below:
 ```python
+# Based on: https://github.com/acturcato/pyhvac2tinytuya/blob/main/pyhvac2tinytuya/test_initial.py
+
+from pyhvac2tinytuya import convert2headkey
+
+# Example 1 - Convert to 'head/key' pair for Midea - OFF
+head, key = convert2headkey('Midea', 'COOLIX protocol', False, 'cool', 23, 'auto')
+print(head)
+# Output:
+# 010ED80000000000040015003F00AD00C7
+print(key)
+# Output:
+# 01$$0030B24D7B84E01F@%$$0030B24D7B84E01F@$
+
+# Example 2 - Convert to 'head/key' pair for Daikin - ON, COOL, 21ºC, fan auto
+head, key = convert2headkey('Daikin', 'DAIKIN216 protocol', True, 'cool', 21, 'auto')
+print(head)
+# Output:
+# 010ed800000000000700100032004100860536002603c9
+print(key)
+# Output:
+# 01000500@*%$0040885BE400A30000EB@^%$0040885BE4004200002A@^%$0098885BE400009C5400050000600600008301003D@&
 ```
+More details in: [acturcato/pyhvac2tinytuya](https://github.com/acturcato/pyhvac2tinytuya)
