@@ -10,6 +10,8 @@ Based on:
 
 Script to send `head/key` pair to IR-Blaster using 'tinytuya' library:
 ```python
+# Based on: examples/Contrib/IRRemoteControlDevice-basic-sending-example.py
+
 head = "020ed800000000000500150016003c00a700c0"
 key = "02%%0030B24D7B84E01F@^"
 
@@ -85,8 +87,50 @@ payload = ir_device.generate_payload(tinytuya.CONTROL, {"201": json.dumps(comman
 ir_device.send(payload)
 ```
 More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir-controller-with-optional-temphumidity
-  
-### 2 - Capture and learning the IR signal of remote control
 
-  
+<br>
+
+### 2 - Capture and learning the IR signal directly from remote control unit
+
+#### Level: MEDIUM (because you need the remote control unit)
+You can use the script below:
+```python
+# Based on: examples/Contrib/IRRemoteControlDevice-basic-learning-example.py
+
+import sys
+import tinytuya
+from tinytuya.Contrib import IRRemoteControlDevice
+from time import sleep
+
+# Create the device.
+ir = IRRemoteControlDevice( 'eb...8j', '192.168.x.y', 'H...c', version=3.5, control_type = 1, persist=True )
+
+# Learn a new remote
+print("Press button on your remote control")
+b64 = ir.receive_button(timeout=15)
+if (b64 == None):
+    print("Timeout, button code is not received")
+    sys.exit(1)
+
+print("Received button:", b64)
+
+# Convert to pulses
+pulses = ir.base64_to_pulses(b64)
+print( IRRemoteControlDevice.print_pulses( pulses ) )
+
+# See if we can decode it into 'head/key' pair
+headkey = IRRemoteControlDevice.pulses_to_head_key( pulses )
+if headkey:
+    head, key = headkey
+    print( 'Parsed button into head/key:' )
+    print( 'head:', head )
+    print( 'key:', key )
+
+else:
+    print( 'Could not parse button into head/key pair, keeping as base64.' )
+```
+More details in: https://github.com/jasonacox/tinytuya/blob/master/examples/Contrib/IRRemoteControlDevice-basic-learning-example.py
+
+<br>
+
 ### 3 - Convert from library 'pyhvac'
