@@ -48,7 +48,7 @@ You can extract `head/key` pair using this procedure:
 ```
 7 - Retrieve `head` and `key1` attribute that matches your tapping timestamp from step 5 above
 (the `key1` attribute is a base64 string that contains the IR signal).  
-8 - Convert the `key1` attribute to `key` **removing the first '0'** from stream. For example:
+8 - Convert the `key1` attribute to `key` **removing the leading '0'** from stream. For example: 
 ```python
 key1 = "002%%0030B24D7B84E01F@^"
 key = key1[1:]
@@ -85,8 +85,8 @@ payload = ir_device.generate_payload(tinytuya.CONTROL, {"201": json.dumps(comman
 ir_device.send(payload)
 ```
 More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir-controller-with-optional-temphumidity
+  
+### 2 - Capture and learning the IR signal of remote control
 
-
-### 2 - Capture and Learning the IR signal of remote control
-
-### 3 - Convert from public library 'pyhvac'
+  
+### 3 - Convert from library 'pyhvac'
