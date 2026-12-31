@@ -5,3 +5,11 @@ Based on:
 - https://github.com/smartHomeHub/SmartIR
 - https://github.com/crankyoldgit/IRremoteESP8266
 - https://github.com/frawau/pyhvac
+
+
+There are basically 3 ways to obtain the `head/key` pairs:
+### 1 - Get from Iot Tuya Platform
+
+### 2 - Capture and Learning the IR signal of remote control
+
+### 3 - Convert from public library 'pyhvac'
