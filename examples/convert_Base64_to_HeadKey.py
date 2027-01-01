@@ -1,7 +1,7 @@
 # ir-codes-for-tinytuya "Convert Base64 to HeadKey' Example
 # -*- coding: utf-8 -*-
 """
- Example key and button-sending scripts using the community-contributed Python module for Tuya WiFi smart universal remote control simulators and database from SmartIR library.
+ Example for convert 'Base64' codes to 'head/key' pair.
 
  Author: acturcato (https://github.com/acturcato)
  Date: 2027-01-01
