@@ -86,6 +86,8 @@ command = {
 payload = ir_device.generate_payload(tinytuya.CONTROL, {"201": json.dumps(command)})
 ir_device.send(payload)
 ```
+Capturing `key1` from the Tuya Platform device logs is a **reliable way** to obtain them without repeated learn-mode sessions.
+
 More details in: https://github.com/jasonacox/tinytuya#version-33---universal-ir-controller-with-optional-temphumidity
 
 <br>
@@ -165,7 +167,7 @@ More details in: [acturcato/pyhvac2tinytuya](https://github.com/acturcato/pyhvac
 <br>
 
 ### 4º - Convert from Broadlink database of 'SmartIR' library
-#### Difficulty: VERY EASY (and working for climate devices, media players, fans and lights 🤩)
+#### Difficulty: EASY (and working for climate devices, media players, fans and lights 🤩)
 
 Using the combo libraries:
 - [SmartIR](https://github.com/smartHomeHub/SmartIR)
