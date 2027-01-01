@@ -1,9 +1,16 @@
-# References:
-# https://github.com/jasonacox/tinytuya
-# https://github.com/frawau/pyhvac
-# https://github.com/smartHomeHub/SmartIR
-# https://github.com/crankyoldgit/IRremoteESP8266
+# ir-codes-for-tinytuya 'Get HeadKey From Brand And Model' Example
+# -*- coding: utf-8 -*-
+"""
+ Example key and button-sending script using the community-contributed Python module for Tuya WiFi smart universal remote control simulators and database from 'pyhvac' library.
 
+ Author: acturcato (https://github.com/acturcato)
+ Date: 2027-01-01
+ 
+ For more information see:
+ https://github.com/frawau/pyhvac
+ https://github.com/jasonacox/tinytuya/blob/master/examples/Contrib/IRRemoteControlDevice-basic-sending-example.py
+
+"""
 from pyhvac import registry
 from pyhvac.state import HvacState
 
@@ -55,25 +62,25 @@ command = device.encode(None, HvacState(True, "cool", 21.0, fan="auto"))        
 #packet_raw = to_raw(command.signal)  # send it with IR-Blaster
 #print(packet_raw)
 
-# Remove the last value from array (the secret!)
-pulses = command.signal.pulses[:-1]
+# Get 'pulses' array
+pulses = command.signal.pulses
 #print(pulses)  #debug
 
-# Convert to Base64 format
-b64 = IRRemoteControlDevice.pulses_to_base64(pulses)
-#print(b64)  #debug
-
-# Set the IR device
-ir_device = IRRemoteControlDevice('[EDIT HERE]')
-
-# Option 1: Send command from 'Base64' format
-ir_device.send_button(b64)
-
-# Get the head/key pair
+# Get the 'head/key' pair
 headkey = IRRemoteControlDevice.pulses_to_head_key(pulses)
 #print(headkey)  #debug
 if headkey:
     head, key = headkey
 
-# Option 2: Send command from 'head/key' pair
+# Convert to 'Base64' format
+b64 = IRRemoteControlDevice.pulses_to_base64(pulses)
+#print(b64)  #debug
+
+# Set the IR device
+ir_device = IRRemoteControlDevice(dev_id = 'eb...j', address = '192.168.x.y', local_key = 'H...ec', version = 3.5, control_type = 1, persist = False)
+
+## Option 1: Send command from 'Base64' format
+ir_device.send_button(b64)
+
+## Option 2: Send command from 'head/key' pair
 ir_device.send_key(head, key)
